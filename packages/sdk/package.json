@@ -1,0 +1,20 @@
+{
+  "name": "ffta2-us-composer-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-based FFTA2 USA ROM composition SDK",
+  "license": "GPL-3.0-only",
+  "author": "BHE (https://github.com/hitsmaxft)",
+  "type": "module",
+  "types": "./src/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": ["src", "ROM-EXTENSIONS.md"],
+  "dependencies": {
+    "fflate": "0.8.2"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFTA2 US Composer · BHE</title>
+<!-- stylesheet -->
+</head>
+<body>
+<header class="appbar">
+  <div class="app-identity">
+    <span class="creator-mark">BHE</span>
+    <div>
+      <h1>FFTA2 <span>US Composer</span></h1>
+      <a class="creator-link" href="https://github.com/hitsmaxft" target="_blank" rel="noopener noreferrer">GitHub · @hitsmaxft</a>
+    </div>
+  </div>
+  <div class="bar">
+    <label class="file"><span data-t="open"></span><input id="rom" type="file" accept=".zip,.nds,application/zip,application/x-zip-compressed"></label>
+    <select aria-label="Language / 语言" id="language"><option value="zh-Hans">简体中文</option><option value="en">English</option></select>
+    <button type="button" id="edit-mode" aria-pressed="false" hidden></button>
+  </div>
+</header>
+<main>
+  <div class="status-line"><span id="source" hidden></span><span id="code-status" hidden></span><p role="status" id="notice"></p></div>
+  <section id="welcome" class="welcome">
+    <h2 data-t="welcomeTitle"></h2>
+    <p data-t="welcomeDescription"></p>
+  </section>
+  <fieldset id="workspace" hidden>
+    <nav id="themes" class="themes"></nav>
+    <footer id="edit-toolbar" class="bar toolbar" hidden>
+      <span id="count"></span>
+      <button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button>
+      <button id="export" data-t="save"></button><button id="save-project" data-t="project"></button>
+      <label class="file secondary"><span data-t="replayProject"></span><input id="replay-project" type="file" accept=".json,.gz,application/json,application/gzip" disabled></label>
+      <button id="receipt" data-t="receipt" hidden></button>
+    </footer>
+    <div id="pane" class="pane" hidden>
+      <aside class="library">
+        <h2 id="library-title"></h2>
+        <nav id="collections" class="collections"></nav>
+        <select id="domain" class="native-choice" tabindex="-1" aria-hidden="true"><option value="eventText" data-t="eventText"></option><option value="quests" data-t="quests"></option><option value="messages" data-t="messages"></option><option value="jobs" data-t="jobs"></option><option value="abilityGroups" data-t="abilityGroups"></option><option value="abilityEntries" data-t="abilityEntries"></option><option value="abilities" data-t="abilities"></option><option value="reactionAbilities" data-t="reactionAbilities"></option><option value="passiveAbilities" data-t="passiveAbilities"></option><option value="equipment" data-t="equipment"></option><option value="eventHeaders" data-t="eventHeaders"></option><option value="eventTemplates" data-t="eventTemplates"></option><option value="consumables" data-t="consumables"></option></select>
+        <button id="directory-toggle" type="button" aria-controls="library-browser" aria-expanded="false" data-t="searchDirectory"></button>
+        <div id="library-browser">
+        <div id="message-group-picker" hidden><label for="message-group" data-t="messageGroup"></label><select id="message-group"></select></div>
+        <label for="record-query" id="record-label"></label>
+        <input type="search" id="record-query" autocomplete="off">
+        <div id="record-filter-box" hidden><label for="record-filter" id="record-filter-label"></label><select id="record-filter"></select></div>
+        <select id="job" class="native-choice" tabindex="-1" aria-hidden="true"></select>
+        <p id="directory-count" class="muted"></p>
+        <div id="record-list"></div>
+        </div>
+      </aside>
+      <article class="detail">
+        <div class="entity-header">
+          <div class="entity-name">
+          <button id="record-back" class="record-origin" type="button" hidden></button>
+          <div id="entity-path" class="entity-path"></div>
+          <h2 id="heading"></h2>
+          <p id="entity-subtitle" hidden></p>
+          <details class="identity"><summary data-t="objectIdentity"></summary><code id="object-id"></code></details>
+          </div>
+          <nav id="related" class="bar related" hidden></nav>
+          <dl id="ability-overview" class="ability-overview" hidden></dl>
+        </div>
+        <div class="entity-body">
+          <section id="current-skill-text" hidden></section>
+          <nav id="field-tabs" class="tabs" hidden></nav>
+          <div class="editor-grid">
+          <section id="message-editor" hidden></section>
+          <section id="skill-roster" hidden></section>
+          <table id="stats" hidden><thead><tr><th data-t="stat"></th><th data-t="base"></th><th data-t="growth"></th></tr></thead><tbody id="fields"></tbody></table>
+          <section id="effect-area" hidden>
+            <header class="effect-header"><h3 data-t="battleEffects"></h3><a id="analysis-link" href="#analysis" data-t="analysis"></a></header>
+            <div id="effects"></div>
+          </section>
+          <section id="parameters" hidden><div id="group-picker"><select id="group" class="native-choice" tabindex="-1" aria-hidden="true"></select></div><div id="properties"></div><div id="area-diagram" hidden></div></section>
+          <section id="template-picker" class="panel" hidden><label for="template" data-t="sourceEntry"></label> <select id="template"></select> <button type="button" id="copy-entry" data-t="copyEntry"></button></section>
+          <section id="analysis" class="panel" hidden></section>
+          </div>
+        </div>
+      </article>
+    </div>
+  </fieldset>
+</main>
+<footer class="license-footer">
+  <details id="license">
+    <summary>GPLv3 · 软件许可 / License</summary>
+    <p>FFTA2 US Composer · Copyright © BHE (<a href="https://github.com/hitsmaxft">@hitsmaxft</a>)</p>
+    <p><a href="https://github.com/ffta-decomp/ffta2-us-composer">源码 / Source</a> · <a href="https://github.com/ffta-decomp/ffta2-us-composer/issues">反馈 / Issues</a></p>
+    <pre id="composer-license"><!-- composer-license --></pre>
+    <h2>fflate</h2>
+    <pre id="fflate-license"><!-- fflate-license --></pre>
+  </details>
+</footer>
+<!-- application -->
+</body>
+</html>

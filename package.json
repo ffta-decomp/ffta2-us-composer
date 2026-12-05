@@ -1,0 +1,21 @@
+{
+  "name": "ffta2-us-composer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-based FFTA2 USA ROM composition SDK and offline web application",
+  "license": "GPL-3.0-only",
+  "author": "BHE (https://github.com/hitsmaxft)",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:types": "node tools/generate-sdk-field-types.mjs --check && node tools/check-sdk-types.mjs",
+    "build": "node tools/build-web.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}
