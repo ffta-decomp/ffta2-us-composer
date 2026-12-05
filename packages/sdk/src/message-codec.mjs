@@ -53,7 +53,7 @@ export class MessageCodec {
         push({kind:'name-marker',code});
         continue;
       }
-      const display=western.get(code) ?? this.#glyphs.get(code);
+      const display=this.#glyphs.get(code) ?? western.get(code);
       if (display===undefined) {
         if (!replaceUnknownGlyphs) throw new ComposerError('text.unmappedGlyph',{messageId,offset,code});
         push({kind:'unknown-glyph',code});

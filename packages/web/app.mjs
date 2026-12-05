@@ -578,6 +578,12 @@ function render() {
   $('welcome').hidden = Boolean(doc);
   $('source').hidden = !doc;
   $('edit-mode').hidden = !doc;
+  const features = [
+    doc?.messageCharsetLabels?.[locale],
+    ...(doc?.activeRomExtensions ?? []).map(id => catalog?.romExtensionLabels?.[id]?.[locale]),
+  ].filter(Boolean);
+  $('rom-features').hidden = features.length === 0;
+  $('rom-features').textContent = features.join(' · ');
   if (!doc) return;
   const theme = themeFor(domain);
   lastCollection[theme] = domain;
