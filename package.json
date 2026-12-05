@@ -1,6 +1,6 @@
 {
   "name": "ffta2-us-composer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Evidence-based FFTA2 USA ROM composition SDK and offline web application",

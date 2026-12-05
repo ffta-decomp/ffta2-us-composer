@@ -1,13 +1,19 @@
 # FFTA2 US Composer
 
-FFTA2 美版 A6FE rev0 的离线 ROM 数据编辑器和 TypeScript SDK。作者 **BHE（@hitsmaxft）**，采用 [GNU GPLv3](LICENSE)。
+English · [简体中文](README.zh-Hans.md)
 
-- 浏览和编辑已建模的职业、主动与被动技能、物品、事件单位和任务文本。
-- 从载入的 ROM 读取游戏名称与说明。中文和英文界面都可查看字段说明和技能分析。
-- 按原生 ARM、overlay 和脚本指纹核验字段及回调。实现不同时，相应说明标记为待核。
-- 从本地载入 NDS 或包含一份 NDS 的 ZIP，默认只读。开启编辑后可撤销、保存工程，或导出包含 NDS 的 ZIP。
+[Open the web editor](https://ffta-decomp.github.io/ffta2-us-composer/) · [Download the offline editor and SDK](https://github.com/ffta-decomp/ffta2-us-composer/releases/latest)
 
-## 构建和运行
+A browser-based ROM data editor and TypeScript SDK for the US release of Final Fantasy Tactics A2 (A6FE rev0). Created by **BHE (@hitsmaxft)** and licensed under [GNU GPLv3](LICENSE).
+
+- Browse and edit supported job, active and passive ability, item, event unit, and quest text records.
+- Interface labels, field descriptions, and ability analysis default to English. Switch to Simplified Chinese in the top bar. Game names and descriptions come from the loaded ROM.
+- Check native ARM, overlay, and script fingerprints. Analysis identifies implementations that need further verification.
+- Open an NDS file or a ZIP containing one NDS file. The editor starts in read-only mode. Enable editing to make changes, save a project, or export a ROM ZIP.
+
+The editor loads, analyzes, and exports ROMs locally in your browser. The retail US character table supports text editing. Variant maintainers can supply character tables, implementation fingerprints, and field definitions. [ROM extensions](packages/sdk/ROM-EXTENSIONS.md)
+
+## Build and test
 
 ```sh
 npm ci
@@ -16,8 +22,6 @@ npm test
 npm run test:types
 ```
 
-双击 `dist/ffta2-us-composer.html`，选择你自己的 ROM。载入、分析和导出均在浏览器本地完成。美版原生字表支持文本编辑。其他 ROM 的字表、函数指纹和字段配置可由各自项目提供。[ROM 扩展接口](packages/sdk/ROM-EXTENSIONS.md)
+Open `dist/ffta2-us-composer.html` directly in your browser. To test the packed SDK with a retail ROM, run `npm run test:types -- /path/to/retail.nds`. [SDK installation and examples](packages/sdk/README.md)
 
-可以把自己的美版原版 ROM 路径传给 `npm run test:types -- /path/to/retail.nds`，验证 SDK 包的 TypeScript 调用和原版编辑回读。[SDK 安装与调用](packages/sdk/README.md)
-
-请在报告、文档或使用代码的项目中署名 **FFTA2 US Composer（BHE / @hitsmaxft）** 并引用来源。[协作规则](AGENTS.md) · [问题反馈](https://github.com/ffta-decomp/ffta2-us-composer/issues)
+Credit **FFTA2 US Composer (BHE / @hitsmaxft)** when using the code or analysis in a report or project. [Contribution guidelines](AGENTS.md) · [Report an issue](https://github.com/ffta-decomp/ffta2-us-composer/issues)

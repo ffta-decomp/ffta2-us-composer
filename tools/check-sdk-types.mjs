@@ -13,8 +13,11 @@ try {
   const pack = JSON.parse(execFileSync('npm', ['pack', './packages/sdk', '--pack-destination', work, '--json'], {
     cwd:root, encoding:'utf8',
   }))[0];
-  const publicFiles = new Set(['LICENSE','README.md','ROM-EXTENSIONS.md','package.json']);
+  const publicFiles = new Set([
+    'LICENSE', 'README.md', 'README.zh-Hans.md', 'ROM-EXTENSIONS.md', 'ROM-EXTENSIONS.zh-Hans.md', 'package.json',
+  ]);
   assert.ok(pack.files.every(({path}) => path.startsWith('src/') || publicFiles.has(path)));
+  assert.ok([...publicFiles].every(path => pack.files.some(file => file.path === path)));
   mkdirSync(install, {recursive:true});
   execFileSync('tar', ['-xzf', join(work, pack.filename), '-C', install, '--strip-components=1']);
   const metadata = JSON.parse(readFileSync(join(install, 'package.json'), 'utf8'));

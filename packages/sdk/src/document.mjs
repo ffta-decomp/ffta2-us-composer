@@ -188,7 +188,7 @@ export class RomDocument {
   eventTemplateLocations() {
     return this.#tables.get('eventTemplates').rows.map(({pair, row}) => ({pair, row}));
   }
-  recordIdentity(table, index, locale = 'zh-Hans') {
+  recordIdentity(table, index, locale = 'en') {
     const record = this.record(table,index);
     const en = locale === 'en';
     const ref = field => {
@@ -261,7 +261,7 @@ export class RomDocument {
       }
     });
   }
-  abilityAnalysis(index, locale = 'zh-Hans', {includeOriginalUsers = true} = {}) {
+  abilityAnalysis(index, locale = 'en', {includeOriginalUsers = true} = {}) {
     const tableId = 'abilities';
     const inspect = (fieldId, sourceTable = tableId, sourceIndex = index) => {
       const {field} = this.#field(sourceTable,sourceIndex,fieldId);
@@ -320,7 +320,7 @@ export class RomDocument {
     return {original:this.#retailAbilityContext(index,locale), traversalVerified, geometry, slots, cast,
       powerParameter:power.verified ? power.value : null};
   }
-  abilityOverview(entityId, locale = 'zh-Hans') {
+  abilityOverview(entityId, locale = 'en') {
     const preview = this.entityPreview(entityId,locale);
     const address = this.recordForEntity(entityId);
     let baseCost = null;
@@ -563,7 +563,7 @@ export class RomDocument {
     return {language:messageProfileLanguage(this.messageCharset, this.#rom.messageProfileExtension),
       name:this.#skillMessage(index,3), description:this.#skillMessage(index,31)};
   }
-  entityPreview(id, locale = 'zh-Hans') {
+  entityPreview(id, locale = 'en') {
     const entity = this.entity(id);
     const {kind, storage} = entity;
     const translation = entity.locales[locale];

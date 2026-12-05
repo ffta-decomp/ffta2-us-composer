@@ -1,5 +1,7 @@
 # Repository-defined ROM extensions
 
+English · [简体中文](ROM-EXTENSIONS.zh-Hans.md)
+
 Extensions are JavaScript modules owned by the repository that defines the ROM variant. Supply them to `RomDocument.open` through `romExtensions` or build an offline app with an explicit repository entry. The default SDK and web build use the retail catalog.
 
 | Field | Purpose |

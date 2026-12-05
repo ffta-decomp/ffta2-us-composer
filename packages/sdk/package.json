@@ -1,6 +1,6 @@
 {
   "name": "ffta2-us-composer-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Evidence-based FFTA2 USA ROM composition SDK",
   "license": "GPL-3.0-only",
@@ -13,7 +13,7 @@
       "import": "./src/index.mjs"
     }
   },
-  "files": ["src", "ROM-EXTENSIONS.md"],
+  "files": ["src", "README.zh-Hans.md", "ROM-EXTENSIONS.md", "ROM-EXTENSIONS.zh-Hans.md"],
   "dependencies": {
     "fflate": "0.8.2"
   }

@@ -1,20 +1,22 @@
 # FFTA2 US Composer SDK
 
-这是独立的 ESM 包。运行时代码是 JavaScript，包入口包含 TypeScript 声明。使用 TypeScript 5.7 或更新版本，并用 `NodeNext` 或 `Bundler` 模块解析。
+English · [简体中文](README.zh-Hans.md)
 
-Copyright © BHE. This package is licensed under GNU GPL version 3. Cite **FFTA2 US Composer (BHE / @hitsmaxft)** when using its code or analysis. Include the version and relevant file or API in the citation. Report bugs and actionable improvements through the main repository. [GPLv3](LICENSE) · [Source repository](https://github.com/ffta-decomp/ffta2-us-composer) · [Issues](https://github.com/ffta-decomp/ffta2-us-composer/issues)
+An ESM package with a JavaScript runtime and TypeScript declarations. Use TypeScript 5.7 or later with `NodeNext` or `Bundler` module resolution.
 
-在 Composer 目录生成 SDK 的本地包。
+Copyright © BHE. Licensed under GNU GPL version 3. Cite **FFTA2 US Composer (BHE / @hitsmaxft)** when using its code or analysis. Include the version and relevant file or API. Report reproducible bugs and suggested improvements in the main repository. [GPLv3](LICENSE) · [Source repository](https://github.com/ffta-decomp/ffta2-us-composer) · [Issues](https://github.com/ffta-decomp/ffta2-us-composer/issues)
+
+Download the SDK from [GitHub Releases](https://github.com/ffta-decomp/ffta2-us-composer/releases/latest) or build the package in the Composer repository.
 
 ```sh
 mkdir -p dist
 npm pack ./packages/sdk --pack-destination dist
 ```
 
-在调用方项目中安装生成的包。
+Install the tarball in your project.
 
 ```sh
-npm install /path/to/ffta2-us-composer/dist/ffta2-us-composer-sdk-0.1.0.tgz
+npm install /path/to/ffta2-us-composer/dist/ffta2-us-composer-sdk-0.1.1.tgz
 ```
 
 ```ts
@@ -28,12 +30,14 @@ export async function editRom(input: Uint8Array, filename: string) {
   job.set('growth.hp', job.read('growth.hp') + 1);
 
   const text = doc.abilityText(244);
-  const analysis = doc.abilityAnalysis(244, 'en');
+  const analysis = doc.abilityAnalysis(244);
   const { bytes: editedRom, receipt } = await doc.exportCandidate();
   return { editedRom, receipt, text, analysis };
 }
 ```
 
-数值字段接受 `number`，开关接受 `boolean`，枚举字段接受 `entityRef(id)`。当输入来自外部配置，需要运行时决定表名和字段名时，可用 `RomDocument.open<FieldMap>(...)` 配合 `doc.tables()` 检查字段类型及实现状态。
+Use `number` for numeric fields, `boolean` for switches and `entityRef(id)` for enumerated fields. When external configuration determines table and field names at runtime, use `RomDocument.open<FieldMap>(...)` with `doc.tables()` to inspect field types and implementation status.
 
-在 Composer 目录运行 `npm run test:types`，验证打包后的包入口、严格 TypeScript 检查。额外传入自己的美版原版 ROM 路径可验证编辑回读。目录字段变化后运行 `node tools/generate-sdk-field-types.mjs` 更新字段声明。
+Analysis uses English by default. Pass `zh-Hans` for Simplified Chinese. Game text is decoded using the ROM's character table. [ROM extensions](ROM-EXTENSIONS.md)
+
+Run `npm run test:types` in the Composer repository to test the packed entry point with strict TypeScript. Pass a retail US ROM path to test editing and export. After changing catalog fields, regenerate the field declarations with `node tools/generate-sdk-field-types.mjs`.

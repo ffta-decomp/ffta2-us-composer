@@ -23,6 +23,7 @@ const strings = {
     'zip.invalid':'Cannot unpack ZIP. Check for damage or encryption.', 'zip.noRom':'No .nds file in this ZIP.', 'zip.multipleRoms':'Choose a ZIP containing one NDS ROM.', invalid:'Enter an integer within the field limits.', mismatch:'Unsupported ROM identity.'}
 };
 Object.assign(strings['zh-Hans'], {
+  license:'GPLv3 · 软件许可', sourceLink:'源码', issuesLink:'问题反馈',
   welcomeTitle:'伊瓦利斯 ROM 编辑台', welcomeDescription:'浏览职业、剧情、物品和战斗技能。需要修改时，在右上角开启编辑模式。',
   enterEdit:'开启编辑模式', exitEdit:'退出编辑模式',
   codeStatus:'部分实现未通过指纹校验，请查看对应字段和技能分析。',
@@ -39,6 +40,7 @@ Object.assign(strings['zh-Hans'], {
   deployment:'出战设置', eventUnits:'查看同组全部单位', nextRecord:'下一条', previousRecord:'上一条', nativeIdentity:'原版记录',
 });
 Object.assign(strings.en, {
+  license:'GPLv3 · License', sourceLink:'Source', issuesLink:'Issues',
   welcomeTitle:'Ivalice ROM workspace', welcomeDescription:'Browse jobs, story, items and battle abilities. Enable editing in the top-right corner when you need to make changes.',
   enterEdit:'Enable editing', exitEdit:'Exit edit mode',
   codeStatus:'Some implementations could not be verified. See the affected fields and ability analysis.',
@@ -56,7 +58,7 @@ Object.assign(strings.en, {
 });
 const $ = id => document.getElementById(id);
 let receipt;
-let locale = 'zh-Hans', doc, tables, catalog, notice = 'ready', detail = '', busy = false, editing = false;
+let locale = $('language').value, doc, tables, catalog, notice = 'ready', detail = '', busy = false, editing = false;
 let domain = 'jobs', messageGroups = [], messageGroup = 0, eventGroups = [], eventGroup = 0;
 const selected = {jobs:1, abilityGroups:1, abilityEntries:1, abilities:1, reactionAbilities:0, passiveAbilities:0, equipment:1, consumables:0, eventTemplates:0, eventHeaders:0};
 const groupsByTable = {
